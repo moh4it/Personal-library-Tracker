@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route  , } from 'react-router-dom';
-
+import NotFound from './pages/NotFound'
 import { AuthProvider } from './context/AuthContext';
 import LandingPage from './pages/LandingPage';
 import RegisterForm from './features/auth/RegisterForm'; 
@@ -17,9 +17,10 @@ function App() {
     <Route path="register" element={<RegisterForm />} />
   </Route>
 
-  {/* Redirect old paths to the new ones */}
+ 
   <Route path="/login" element={<Navigate to="/auth/login" />} />
   <Route path="/register" element={<Navigate to="/auth/register" />} />
+  <Route path="*" element={<NotFound />} />
 </Routes>
     
     </AuthProvider>
